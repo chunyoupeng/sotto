@@ -68,14 +68,13 @@ final class ChatResponseParsingTests: XCTestCase {
         XCTAssertFalse(LLMRefiner.defaultSystemPrompt.isEmpty)
     }
 
-    func testDefaultPromptUsesIntentFirstEditing() {
+    func testDefaultPromptUsesMinimalEditing() {
         let prompt = LLMRefiner.defaultSystemPrompt
         let loadedPreview = String(prompt.prefix(120))
-        XCTAssertTrue(prompt.contains("智能语音写作编辑器"), loadedPreview)
-        XCTAssertTrue(prompt.contains("按意思重组，不按说话顺序照抄"), loadedPreview)
-        XCTAssertTrue(prompt.contains("编辑旁白"), loadedPreview)
-        XCTAssertFalse(prompt.contains("±20%"))
-        XCTAssertFalse(prompt.contains("润色，不是重写"))
+        XCTAssertTrue(prompt.contains("轻度校对助手"), loadedPreview)
+        XCTAssertTrue(prompt.contains("阿拉伯数字"), loadedPreview)
+        XCTAssertTrue(prompt.contains("最小幅度的微调"), loadedPreview)
+        XCTAssertFalse(prompt.contains("按意思重组，不按说话顺序照抄"))
     }
 }
 

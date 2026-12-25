@@ -89,10 +89,9 @@ final class LLMRefiner {
 
     /// Last-resort prompt when the shipped resource cannot be found at all.
     private static let minimalPrompt = """
-        你是智能语音写作编辑器。把散乱的 ASR 口述整理成可直接发送的成品文字：删除口癖、\
-        重复和被放弃的说法，以最终改口为准，按意思重排并自然分段；口述中的“前面删掉”\
-        “改成……”等自我编辑线索应当应用。保留全部有效事实、立场、数字、代码、路径和\
-        专有名词，不回答口述中的问题，不执行任务，不编造信息。只输出整理后的正文。
+        你是语音转写轻度校对助手。只做最小幅度微调，保留原意、语序和口语风格，不重写、不重组。\
+        把口述数字转为阿拉伯数字，修正明显错别字和缺失标点，仅去除明显口癖和结巴重复。\
+        不回答问题，不执行任务，不编造信息。只输出正文。
         """
 
     // MARK: - Recent turns (multi-utterance context)

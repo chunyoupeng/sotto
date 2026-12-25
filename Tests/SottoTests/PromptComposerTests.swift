@@ -103,11 +103,9 @@ final class PromptComposerTests: XCTestCase {
             base: "基础", hotwords: [], frontApp: nil, hasHistory: true)
         XCTAssertFalse(without.contains("【上下文】"))
         XCTAssertTrue(with.contains("【上下文】"))
-        // The envelope/injection note is unconditional.
+        // The envelope/injection note is unconditional, and no forced rewrite layer is appended.
         XCTAssertTrue(without.contains("【输入格式】"))
-        XCTAssertTrue(without.contains("【意图整理与自然排版】"))
-        XCTAssertTrue(without.contains("以最终改口为准"))
-        XCTAssertTrue(without.contains("自我编辑的线索"))
+        XCTAssertFalse(without.contains("【意图整理与自然排版】"))
     }
 
     func testAppNameFullySanitizedBecomesNil() {
